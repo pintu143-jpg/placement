@@ -55,7 +55,9 @@ Last Updated: 2026-12-09
 - Full local system tested and working end-to-end (discovery, verification, scoring, MongoDB persistence, and live Telegram delivery).
 
 ## Deployment Status
-- Ready for cloud deployment to `https://github.com/pintu143-jpg/placement.git` upon user approval.
+- Deployed to `https://github.com/pintu143-jpg/placement.git`
+- Manual GitHub Actions `workflow_dispatch` test: Passed (4m 9s)
+- Daily cron schedule enabled in `.github/workflows/daily_jobs.yml` (08:00 AM, 02:00 PM, 07:00 PM IST)
 
 ## Next Development Task
-- Push project to `https://github.com/pintu143-jpg/placement.git`, configure GitHub Actions Secrets, and run manual `workflow_dispatch` test before enabling cron schedule.
+- System is live and autonomous! Monitor daily Telegram recommendations and reports.
