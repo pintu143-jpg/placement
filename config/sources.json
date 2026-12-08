@@ -1,0 +1,75 @@
+{
+  "sources": [
+    {
+      "name": "greenhouse",
+      "display_name": "Greenhouse Public Boards",
+      "enabled": true,
+      "type": "ats_api",
+      "rate_limit_rpm": 60
+    },
+    {
+      "name": "lever",
+      "display_name": "Lever Public Boards",
+      "enabled": true,
+      "type": "ats_api",
+      "rate_limit_rpm": 60
+    },
+    {
+      "name": "ashby",
+      "display_name": "Ashby Public Boards",
+      "enabled": true,
+      "type": "ats_api",
+      "rate_limit_rpm": 60
+    },
+    {
+      "name": "smartrecruiters",
+      "display_name": "SmartRecruiters Public API",
+      "enabled": true,
+      "type": "ats_api",
+      "rate_limit_rpm": 60
+    },
+    {
+      "name": "remotive",
+      "display_name": "Remotive Public API",
+      "enabled": true,
+      "type": "public_api",
+      "rate_limit_rpm": 30
+    },
+    {
+      "name": "arbeitnow",
+      "display_name": "Arbeitnow Public API",
+      "enabled": true,
+      "type": "public_api",
+      "rate_limit_rpm": 30
+    },
+    {
+      "name": "unstop",
+      "display_name": "Unstop Public Opportunities API",
+      "enabled": true,
+      "type": "public_api",
+      "rate_limit_rpm": 30
+    },
+    {
+      "name": "linkedin_public",
+      "display_name": "LinkedIn Public Job Search",
+      "enabled": true,
+      "type": "public_feed",
+      "rate_limit_rpm": 15
+    },
+    {
+      "name": "mnc_careers",
+      "display_name": "Direct MNC Career Portals",
+      "enabled": true,
+      "type": "direct_career",
+      "rate_limit_rpm": 30
+    },
+    {
+      "name": "search_api",
+      "display_name": "Authorized Search API",
+      "enabled": true,
+      "type": "search_api",
+      "requires_key": true,
+      "rate_limit_rpm": 30
+    }
+  ]
+}

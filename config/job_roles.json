@@ -1,0 +1,71 @@
+{
+  "software_engineering": [
+    "Software Engineer",
+    "Associate Software Engineer",
+    "Software Development Engineer",
+    "SDE 1",
+    "SDE-1",
+    "Graduate Software Engineer",
+    "Junior Software Developer",
+    "Associate Engineer",
+    "Application Developer",
+    "Graduate Engineer Trainee",
+    "Member of Technical Staff"
+  ],
+  "web_development": [
+    "Full Stack Developer",
+    "Backend Developer",
+    "Frontend Developer",
+    "React.js Developer",
+    "Node.js Developer",
+    "Python Developer",
+    "Java Developer",
+    "C++ Developer",
+    "Web Developer"
+  ],
+  "artificial_intelligence": [
+    "AI Engineer",
+    "Machine Learning Engineer",
+    "Generative AI Engineer",
+    "Agentic AI Developer",
+    "LLM Engineer",
+    "RAG Developer",
+    "AI/ML Engineer",
+    "Junior Data Scientist",
+    "AI Research Intern"
+  ],
+  "additional_opportunities": [
+    "Data Analyst",
+    "Junior Data Engineer",
+    "Cloud Engineer",
+    "Junior DevOps Engineer",
+    "Software Engineering Intern",
+    "AI/ML Intern",
+    "Full Stack Development Intern",
+    "Graduate Technology Analyst",
+    "Off-Campus Graduate Hiring Programs"
+  ],
+  "excluded_title_keywords": [
+    "senior",
+    "sr.",
+    "staff",
+    "principal",
+    "lead",
+    "manager",
+    "director",
+    "vp",
+    "vice president",
+    "architect",
+    "head of",
+    "iii",
+    "ii",
+    "engineer ii",
+    "developer ii",
+    "sde 3",
+    "sde-3",
+    "sde 2",
+    "sde-2",
+    "tech lead",
+    "engineering manager"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "name": "Candidate",
+  "education": {
+    "postgraduate": {
+      "degree": "MCA",
+      "full_name": "Master of Computer Applications",
+      "institute": "National Institute of Technology Karnataka, Surathkal",
+      "short_institute": "NIT Karnataka, Surathkal",
+      "entrance_exam": "NIMCET 2024",
+      "rank": 143
+    },
+    "undergraduate": {
+      "degree": "BCA",
+      "full_name": "Bachelor of Computer Applications"
+    }
+  },
+  "experience": {
+    "level": "Fresher",
+    "summary": "Fresher with web development internship experience",
+    "min_years": 0,
+    "max_years": 2
+  },
+  "preferences": {
+    "location": "India",
+    "open_to_relocation": true,
+    "employment_types": [
+      "Full-time",
+      "Internship",
+      "Graduate Program"
+    ],
+    "work_modes": [
+      "Remote",
+      "Hybrid",
+      "Onsite"
+    ]
+  },
+  "skills": [
+    "C++",
+    "Java",
+    "Python",
+    "JavaScript",
+    "TypeScript",
+    "React.js",
+    "Node.js",
+    "Express.js",
+    "HTML",
+    "CSS",
+    "MongoDB",
+    "MySQL",
+    "SQL",
+    "Redis",
+    "REST APIs",
+    "Git",
+    "GitHub",
+    "Data Structures and Algorithms",
+    "Generative AI",
+    "Large Language Models",
+    "Agentic AI",
+    "RAG",
+    "Vector Embeddings",
+    "Gemini API",
+    "Apache JMeter"
+  ],
+  "skill_aliases": {
+    "React": "React.js",
+    "ReactJS": "React.js",
+    "Node": "Node.js",
+    "NodeJS": "Node.js",
+    "Express": "Express.js",
+    "DSA": "Data Structures and Algorithms",
+    "LLMs": "Large Language Models",
+    "LLM": "Large Language Models",
+    "GenAI": "Generative AI",
+    "Gen AI": "Generative AI",
+    "Retrieval Augmented Generation": "RAG",
+    "Embeddings": "Vector Embeddings",
+    "JMeter": "Apache JMeter",
+    "REST": "REST APIs",
+    "RESTful APIs": "REST APIs",
+    "JS": "JavaScript",
+    "TS": "TypeScript",
+    "CPP": "C++"
+  }
+}
