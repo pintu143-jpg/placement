@@ -60,6 +60,7 @@ jobs:
           MONGODB_DB_NAME: ${{ secrets.MONGODB_DB_NAME || 'placement_ai' }}
           SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
           SEARCH_API_PROVIDER: ${{ secrets.SEARCH_API_PROVIDER }}
+          MAX_EXPERIENCE_YEARS: "0"
           TIMEZONE: Asia/Kolkata
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then

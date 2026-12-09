@@ -36,7 +36,11 @@ class EligibilityVerificationAgent:
         Returns (min_years, max_years).
         """
         if not text:
-            return 0.0, 2.0
+            return 0.0, 1.0
+
+        # Explicitly treat "< 1 year", "less than 1 year", "up to 1 year" as fresher (< 1 yr)
+        if re.search(r"(?:less\s+than|under|<|up\s+to|upto|max(?:imum)?)\s*1\s*years?", text, re.IGNORECASE):
+            return 0.0, 1.0
 
         # e.g., "3+ years of experience", "5 years experience", "3-5 years"
         matches = re.findall(
@@ -50,7 +54,7 @@ class EligibilityVerificationAgent:
             if m2:
                 vals = [float(x) for x in m2]
                 return max(vals), max(vals)
-            return 0.0, 2.0
+            return 0.0, 1.0
 
         mins = [float(m[0]) for m in matches]
         maxs = [float(m[1]) if m[1] else float(m[0]) for m in matches]
@@ -130,7 +134,7 @@ class EligibilityVerificationAgent:
         if m_batch:
             batch_text = m_batch.group(1)
 
-        exp_text = "Fresher / 0–2 years" if min_exp == 0 else f"{min_exp:g}–{max(min_exp, max_exp):g} years"
+        exp_text = "Fresher / 0 to < 1 year" if min_exp == 0 else f"{min_exp:g}–{max(min_exp, max_exp):g} years"
 
         # 5. Optional Gemini AI enrichment for complex descriptions
         if use_ai and self.gemini.is_configured and len(job.description) > 150:

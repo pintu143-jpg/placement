@@ -42,7 +42,7 @@ class Settings(BaseSettings):
 
     MAX_JOB_AGE_HOURS: int = 72
     PREFERRED_JOB_AGE_HOURS: int = 24
-    MAX_EXPERIENCE_YEARS: int = 2
+    MAX_EXPERIENCE_YEARS: int = 0
 
     MIN_RECOMMENDATION_SCORE: float = 75.0
 

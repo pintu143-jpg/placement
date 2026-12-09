@@ -42,7 +42,7 @@ def test_freshness_12h_48h_71h_accept_and_73h_unknown_reject():
     assert res_unknown.is_fresh is False
 
 
-def test_eligibility_mca_fresher_accept_and_5_years_reject():
+def test_eligibility_mca_fresher_accept_and_experienced_reject():
     agent = EligibilityVerificationAgent(gemini=GeminiService(api_key=""))
 
     ok_job = _make_job(
@@ -53,6 +53,24 @@ def test_eligibility_mca_fresher_accept_and_5_years_reject():
     assert res_ok.is_eligible is True
     assert res_ok.mca_eligible is True
     assert "Python" in res_ok.matched_skills
+
+    less_than_1_job = _make_job(
+        title="Associate Software Engineer",
+        description="Freshers or candidates with < 1 year of experience in Python and SQL.",
+    )
+    assert agent.evaluate(less_than_1_job, use_ai=False).is_eligible is True
+
+    exp1_job = _make_job(
+        title="Software Engineer",
+        description="Requires 1+ years of experience in backend systems.",
+    )
+    assert agent.evaluate(exp1_job, use_ai=False).is_eligible is False
+
+    exp2_job = _make_job(
+        title="Software Engineer",
+        description="Requires 2+ years of experience in backend systems.",
+    )
+    assert agent.evaluate(exp2_job, use_ai=False).is_eligible is False
 
     exp5_job = _make_job(
         title="Software Engineer",
