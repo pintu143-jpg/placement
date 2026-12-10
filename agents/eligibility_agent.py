@@ -30,6 +30,16 @@ class EligibilityVerificationAgent:
                 return True
         return False
 
+    def _is_relevant_tech_role(self, title: str) -> bool:
+        lower = f" {title.lower()} "
+        for kw in self.roles_cfg.get("non_tech_excluded_keywords", []):
+            if kw.lower() in lower:
+                return False
+        tech_kws = self.roles_cfg.get("required_tech_title_keywords", [])
+        if not tech_kws:
+            return True
+        return any(kw.lower() in lower for kw in tech_kws)
+
     def _extract_experience_years(self, text: str) -> Tuple[float, float]:
         """
         Deterministically extracts mandatory minimum/maximum experience years.
@@ -81,11 +91,16 @@ class EligibilityVerificationAgent:
         return True, True, "Computer Science / Technical Graduate (Not Explicitly Restricted)"
 
     def evaluate(self, job: RawJob, use_ai: bool = True) -> EligibilityResult:
-        # 1. Reject senior/managerial titles immediately
+        # 1. Reject senior/managerial or non-technical titles immediately
         if self._is_senior_title(job.title):
             return EligibilityResult(
                 is_eligible=False,
                 rejection_reason=f"Senior/lead/managerial role rejected: '{job.title}'",
+            )
+        if not self._is_relevant_tech_role(job.title):
+            return EligibilityResult(
+                is_eligible=False,
+                rejection_reason=f"Non-technical role rejected: '{job.title}'",
             )
 
         combined_text = f"{job.title}\n{job.experience_raw}\n{job.qualification_raw}\n{job.description}"
