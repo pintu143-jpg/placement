@@ -69,7 +69,7 @@ class GeminiService:
                     return parsed
             except Exception as exc:
                 err_str = str(exc)
-                if "404" in err_str or "NOT_FOUND" in err_str:
+                if "404" in err_str or "NOT_FOUND" in err_str or "GenerateRequestsPerDay" in err_str or "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
                     self._unavailable_models.add(model_name)
                 logger.warning(f"Gemini call failed on {model_name}: {exc}")
                 continue

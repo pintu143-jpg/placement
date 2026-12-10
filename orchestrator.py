@@ -78,29 +78,32 @@ class PlacementOrchestrator:
         unique_raw, dup_count = self.dedup_agent.deduplicate_raw_batch(all_raw)
         summary.duplicates_removed += dup_count
 
-        # 3. Strict 72-hour freshness filter + early eligibility pre-filter
-        fresh_candidates: List[tuple[RawJob, object]] = []
+        # 3. Strict 72-hour freshness filter + deterministic eligibility pre-filter
+        fresh_candidates: List[tuple[RawJob, object, object]] = []
         invalid_count = 0
         for job in unique_raw:
             fresh = self.freshness_agent.evaluate(job)
             if not fresh.is_fresh:
                 invalid_count += 1
                 continue
-            fresh_candidates.append((job, fresh))
+            pre_elig = self.eligibility_agent.evaluate(job, use_ai=False)
+            if not pre_elig.is_eligible:
+                invalid_count += 1
+                continue
+            fresh_candidates.append((job, fresh, pre_elig))
 
-        # Prioritize freshest (<=24h) and direct MNC jobs before live URL checks
-        fresh_candidates.sort(key=lambda pair: (pair[1].priority_tier, not pair[0].is_mnc_direct))
+        # Prioritize freshest (<=24h), direct MNC jobs, and highest skill match before live URL checks
+        fresh_candidates.sort(
+            key=lambda item: (item[1].priority_tier, not item[0].is_mnc_direct, -len(item[2].matched_skills))
+        )
         fresh_candidates = fresh_candidates[:max_candidates_to_verify]
 
-        # 4. Eligibility, Validity Verification, Cross-Verification, Salary & Company
+        # 4. AI Eligibility refinement, Validity Verification, Cross-Verification, Salary & Company
         verified_jobs: List[VerifiedJob] = []
         eligible_count = 0
 
-        for job, fresh in fresh_candidates:
-            elig = self.eligibility_agent.evaluate(job, use_ai=self.gemini.is_configured)
-            if not elig.is_eligible:
-                invalid_count += 1
-                continue
+        for job, fresh, pre_elig in fresh_candidates:
+            elig = pre_elig
             eligible_count += 1
 
             verif = await self.verification_agent.verify(job, check_live_url=check_live_urls)
