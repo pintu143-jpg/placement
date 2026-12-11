@@ -117,3 +117,10 @@ async def test_telegram_formatting_and_no_eligible_jobs():
     # No eligible jobs -> 0 sent
     sent = await tg.send_recommendations([], dry_run=True)
     assert sent == 0
+
+
+def test_settings_strips_trailing_newlines():
+    from config.settings import Settings
+    s = Settings(TELEGRAM_BOT_TOKEN="12345:ABCdef\n", TELEGRAM_CHAT_ID=" 987654\r\n")
+    assert s.TELEGRAM_BOT_TOKEN == "12345:ABCdef"
+    assert s.TELEGRAM_CHAT_ID == "987654"

@@ -23,8 +23,8 @@ class TelegramNotificationAgent:
     def __init__(self, db: Optional[DatabaseService] = None) -> None:
         self.settings = get_settings()
         self.db = db or DatabaseService()
-        self.token = self.settings.TELEGRAM_BOT_TOKEN
-        self.chat_id = self.settings.target_telegram_chat_id
+        self.token = (self.settings.TELEGRAM_BOT_TOKEN or "").strip()
+        self.chat_id = (self.settings.target_telegram_chat_id or "").strip()
 
     def format_job_message(self, job: VerifiedJob, rank_index: int) -> str:
         req_skills = ", ".join(job.eligibility.required_skills) or "See official job description"

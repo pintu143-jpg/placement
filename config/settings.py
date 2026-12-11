@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -76,6 +76,22 @@ class Settings(BaseSettings):
     MAX_RETRIES: int = 3
 
     LOG_LEVEL: str = "INFO"
+
+    @field_validator(
+        "TELEGRAM_BOT_TOKEN",
+        "TELEGRAM_CHAT_ID",
+        "TELEGRAM_CHANNEL_ID",
+        "TELEGRAM_ADMIN_USER_ID",
+        "GEMINI_API_KEY",
+        "GEMINI_MODEL",
+        "MONGODB_URI",
+        "MONGODB_DB_NAME",
+        "SEARCH_API_KEY",
+        mode="before",
+    )
+    @classmethod
+    def _strip_whitespace(cls, v: Any) -> Any:
+        return v.strip() if isinstance(v, str) else v
 
     @property
     def target_telegram_chat_id(self) -> str:
